@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holding and residual estimate | Construction Edge</title>
+  <meta name="description" content="Private estimate of an investor’s total return and a developer’s land residual for a NSW residential property. Not financial or tax advice.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1b365d">
+  <link rel="icon" type="image/svg+xml" href="/assets/ce-mark-colour.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tools/feasibility/feasibility.css">
+  <script src="/script.js" defer></script>
+  <script src="/tools/feasibility/feasibility.js" defer></script>
+</head>
+<body class="feasibility" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header wrap">
+  <a class="brand" href="/index.html" aria-label="Construction Edge Advisory home"><img src="/assets/ce-advisory-colour.svg" alt="CE Advisory" width="232" height="54"></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button>
+  <nav id="navigation" aria-label="Main navigation">
+    <a href="/index.html#expertise">Our expertise</a><a href="/index.html#david">David Chandler</a><a href="/index.html#journal">Essays</a><a class="nav-contact" href="/index.html#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main">
+  <div class="wrap tool-intro">
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Private estimate</p>
+    <h1>Holding return.<br><span class="green-word">Land residual.</span></h1>
+    <p class="tool-lead">Two linked views of one NSW residential price. The investor side is the total return, including negative gearing. The developer side walks that price down to the land it can support.</p>
+    <div class="disclaimer" role="note">
+      <p>This is an estimate for a conversation. It is not financial, tax, credit or valuation advice, and it is not an assessment by the ATO or Revenue NSW. Negative gearing is estimated under current Australian resident rules. It assumes a loss can offset other income in the same year. It is not a tax return.</p>
+      <p>Every figure follows the inputs. The workings are set out at the <a href="#workings">bottom of this page</a>.</p>
+    </div>
+    <p class="tool-actions"><button class="text-button" type="button" data-reset>Reset to the starting example</button></p>
+  </div>
+
+  <form id="estimate" class="wrap" action="#estimate" autocomplete="off">
+    <section id="investor" aria-labelledby="investor-title">
+      <p class="eyebrow">01 / Investor</p>
+      <h2 id="investor-title">Total return, with the tax benefit shown on its own.</h2>
+      <p class="section-lead">The starting example is a $700,000 purchase, $700 a week rent and a 7% interest rate. Change any input and the results move with it.</p>
+
+      <div class="investor-layout">
+        <div class="investor-inputs">
+          <fieldset>
+            <legend>Purchase</legend>
+            <div class="primary-inputs">
+              <label class="stack">Purchase price
+                <input id="price" type="number" inputmode="decimal" step="1000" min="0" value="700000">
+              </label>
+              <label class="stack">Rent ($ / week)
+                <input id="weekly-rent" type="number" inputmode="decimal" step="10" min="0" value="700">
+              </label>
+              <label class="stack">Interest rate (% / year)
+                <input id="interest-rate" type="number" inputmode="decimal" step="0.01" min="0" value="7">
+              </label>
+            </div>
+            <div class="fields">
+              <label class="stack">Deposit ($)
+                <input id="deposit" type="number" inputmode="decimal" step="1000" min="0" value="140000">
+              </label>
+              <label class="stack">LVR (% of the price borrowed)
+                <input id="lvr" type="number" inputmode="decimal" step="0.1" min="0" max="100" value="80">
+              </label>
+              <label class="stack">Loan type
+                <select id="loan-type">
+                  <option value="io" selected>Interest only</option>
+                  <option value="pi">Principal and interest</option>
+                </select>
+              </label>
+              <label class="stack">Loan term (years)
+                <input id="loan-term" type="number" inputmode="decimal" step="1" min="1" value="30">
+              </label>
+            </div>
+            <p class="hint" id="finance-sentence"></p>
+            <p class="hint">Interest only holds the balance still for the whole hold. Principal and interest uses the loan term. Lenders mortgage insurance and offset accounts are not calculated.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Stamp duty and purchase costs</legend>
+            <div class="fields">
+              <label class="stack">Stamp duty ($)
+                <input id="duty" type="number" inputmode="decimal" step="1" min="0" value="25687">
+              </label>
+              <label class="stack">Other purchase costs ($)
+                <input id="purchase-costs" type="number" inputmode="decimal" step="100" value="4000">
+              </label>
+            </div>
+            <p class="hint" id="duty-hint"></p>
+            <p class="tool-actions"><button class="text-button" id="duty-reset" type="button" hidden>Use the NSW estimate</button></p>
+            <p class="hint">Other purchase costs are a round placeholder for conveyancing, inspections and loan fees. They are cash at settlement. Borrowing costs are not spread over five years.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Rent and holding costs</legend>
+            <div class="fields">
+              <label class="stack">Vacancy (weeks / year)
+                <input id="vacancy" type="number" inputmode="decimal" step="1" min="0" max="52" value="2">
+              </label>
+              <label class="stack">Property management (% of rent collected)
+                <input id="pm-fee" type="number" inputmode="decimal" step="0.1" value="7.7">
+              </label>
+              <label class="stack">Letting fee (weeks of rent)
+                <input id="letting-weeks" type="number" inputmode="decimal" step="0.1" min="0" value="1.1">
+              </label>
+              <label class="check">
+                <input id="letting-annual" type="checkbox">
+                Charge the letting fee every year
+              </label>
+              <label class="stack">Maintenance ($ / year)
+                <input id="maintenance" type="number" inputmode="decimal" step="100" value="1500">
+              </label>
+              <label class="stack">Landlord insurance ($ / year)
+                <input id="insurance" type="number" inputmode="decimal" step="100" value="1500">
+              </label>
+              <label class="stack">Council rates ($ / year)
+                <input id="rates" type="number" inputmode="decimal" step="100" value="2000">
+              </label>
+              <label class="stack">Water ($ / year)
+                <input id="water" type="number" inputmode="decimal" step="50" value="1000">
+              </label>
+              <label class="stack">Strata ($ / year)
+                <input id="strata" type="number" inputmode="decimal" step="100" value="0">
+              </label>
+              <label class="stack">Land tax ($ / year)
+                <input id="land-tax" type="number" inputmode="decimal" step="100" value="0">
+              </label>
+              <label class="stack">Other annual costs ($ / year)
+                <input id="other-annual" type="number" inputmode="decimal" step="100" value="0">
+              </label>
+              <label class="stack">Expense growth (% / year)
+                <input id="expense-growth" type="number" inputmode="decimal" step="0.1" value="2.5">
+              </label>
+            </div>
+            <p class="hint">Management at 7.7% is 7% plus GST, on rent actually collected. A letting fee of 1.1 weeks is one week plus GST, charged in year 1 unless you tick every year. Strata and land tax start at $0. Land tax is not looked up from the NSW threshold.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Depreciation</legend>
+            <div class="fields">
+              <label class="stack">Div 43 construction cost ($)
+                <input id="div43-cost" type="number" inputmode="decimal" step="1000" min="0" value="400000">
+              </label>
+              <label class="stack">Div 43 rate (% / year)
+                <input id="div43-rate" type="number" inputmode="decimal" step="0.1" min="0" value="2.5">
+              </label>
+              <label class="check wide">
+                <input id="div43-link" type="checkbox" checked>
+                Use the developer build cost
+              </label>
+              <label class="stack">Div 40 plant and equipment ($)
+                <input id="div40-cost" type="number" inputmode="decimal" step="1000" min="0" value="40000">
+              </label>
+              <label class="stack">Div 40 method
+                <select id="div40-method">
+                  <option value="prime" selected>Prime cost</option>
+                  <option value="dv">Diminishing value (200%)</option>
+                </select>
+              </label>
+              <label class="stack">Div 40 effective life (years)
+                <input id="div40-life" type="number" inputmode="decimal" step="0.5" min="0" value="10">
+              </label>
+            </div>
+            <p class="hint">Division 43 at 2.5% is the usual capital-works rate for residential construction, claimed in full years until the cost is used. Division 40 is one blended plant pool, not an asset schedule. A later owner of second-hand plant often cannot claim Division 40. This example treats the buyer as able to claim it.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Tax, growth and sale</legend>
+            <div class="fields">
+              <label class="check wide">
+                <input type="radio" name="tax-mode" value="brackets" checked>
+                Australian resident brackets, including the Medicare levy
+              </label>
+              <div id="brackets-fields" class="wide">
+                <label class="stack">Other taxable income, excluding this property ($)
+                  <input id="other-income" type="number" inputmode="decimal" step="1000" min="0" value="120000">
+                </label>
+              </div>
+              <label class="check wide">
+                <input type="radio" name="tax-mode" value="direct">
+                Direct marginal rate
+              </label>
+              <div id="direct-fields" class="wide">
+                <label class="stack">Marginal rate (%). Include Medicare in this number if you want it.
+                  <input id="direct-rate" type="number" inputmode="decimal" step="0.1" value="39">
+                </label>
+              </div>
+              <label class="stack">Capital growth (% / year)
+                <input id="capital-growth" type="number" inputmode="decimal" step="0.1" value="3">
+              </label>
+              <label class="stack">Rent growth (% / year)
+                <input id="rent-growth" type="number" inputmode="decimal" step="0.1" value="3">
+              </label>
+              <label class="stack">Hold (years)
+                <input id="hold-years" type="number" inputmode="numeric" step="1" min="1" max="40" value="10">
+              </label>
+              <label class="stack">Selling costs (% of the sale price)
+                <input id="sell-pct" type="number" inputmode="decimal" step="0.1" value="2.2">
+              </label>
+              <label class="stack">Selling costs, fixed ($)
+                <input id="sell-fixed" type="number" inputmode="decimal" step="100" value="2000">
+              </label>
+              <label class="stack">CGT discount (%)
+                <input id="cgt-discount" type="number" inputmode="decimal" step="1" min="0" max="100" value="50">
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="result-stack">
+          <div class="outcome">
+            <p class="eyebrow">Year 1 · negative gearing</p>
+            <div class="week-pair">
+              <div>
+                <p class="week-label" id="y1-week-with-label">Weekly out-of-pocket with the tax benefit</p>
+                <p class="figure week-with" id="y1-week-with">—</p>
+              </div>
+              <div>
+                <p class="week-label" id="y1-week-without-label">Weekly out-of-pocket without the tax benefit</p>
+                <p class="figure" id="y1-week-without">—</p>
+              </div>
+            </div>
+            <dl class="loss-line">
+              <div><dt id="y1-loss-label">Year-1 net rental loss</dt><dd id="y1-loss">—</dd></div>
+              <div><dt id="y1-saving-label">Tax saving from that loss</dt><dd id="y1-saving">—</dd></div>
+            </dl>
+            <p class="outcome-note" id="y1-rate-note"></p>
+          </div>
+          <div class="panel">
+            <p class="eyebrow">Year 1 yields and cash flow</p>
+            <dl class="stats">
+              <div><dt>Gross yield</dt><dd id="gross-yield">—</dd></div>
+              <div><dt>Net yield</dt><dd id="net-yield">—</dd></div>
+              <div><dt>Cash flow before tax</dt><dd id="cf-before">—</dd></div>
+              <div><dt>After tax, with the benefit</dt><dd id="cf-with">—</dd></div>
+              <div><dt>After tax, without the benefit</dt><dd id="cf-without">—</dd></div>
+            </dl>
+            <p class="hint">Gross yield is 52 weeks of rent divided by the price. Net yield uses rent after vacancy, minus cash operating costs, and leaves out interest, principal and depreciation.</p>
+          </div>
+          <div class="panel">
+            <p class="eyebrow">Year 1 breakdown</p>
+            <dl class="split">
+              <div><dt>Rent collected</dt><dd id="y1-rent">—</dd></div>
+              <div><dt>Cash expenses</dt><dd id="y1-opex">—</dd></div>
+              <div><dt>Interest</dt><dd id="y1-interest">—</dd></div>
+              <div><dt>Principal</dt><dd id="y1-principal">—</dd></div>
+              <div><dt>Division 43</dt><dd id="y1-div43">—</dd></div>
+              <div><dt>Division 40</dt><dd id="y1-div40">—</dd></div>
+            </dl>
+            <p class="hint">Principal is cash out and is not deductible. Depreciation is not cash. It increases the rental loss and the tax saving, and it reduces the CGT cost base.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="warnings" class="warnings" role="status"></div>
+
+      <div class="return-block">
+        <p class="eyebrow" id="hold-label">Over 10 years</p>
+        <h3>Total return on cash invested</h3>
+        <p class="hint" id="loss-years"></p>
+        <p class="hint">Cash invested <strong id="cash-invested">—</strong>. <span id="cash-invested-split"></span></p>
+        <div class="return-grid">
+          <article>
+            <h3>With the negative gearing benefit</h3>
+            <dl class="return-list">
+              <div><dt>Cumulative after-tax cash flow</dt><dd id="cum-with">—</dd></div>
+              <div><dt>Sale price</dt><dd id="sale-end">—</dd></div>
+              <div><dt>Selling costs</dt><dd id="selling-end">—</dd></div>
+              <div><dt>Estimated CGT</dt><dd id="cgt-with">—</dd></div>
+              <div><dt>Loan still owing</dt><dd id="loan-end">—</dd></div>
+              <div><dt>Cash back at sale</dt><dd id="proceeds-with">—</dd></div>
+              <div><dt>Total return</dt><dd id="total-with">—</dd></div>
+              <div><dt>Annualised return (IRR)</dt><dd id="irr-with">—</dd></div>
+              <div><dt>Straight-line average</dt><dd id="simple-with">—</dd></div>
+            </dl>
+          </article>
+          <article>
+            <h3>If the rental loss is not used</h3>
+            <dl class="return-list">
+              <div><dt>Cumulative after-tax cash flow</dt><dd id="cum-without">—</dd></div>
+              <div><dt>Sale price</dt><dd id="sale-end-mirror">Same sale price</dd></div>
+              <div><dt>Selling costs</dt><dd id="selling-end-mirror">Same selling costs</dd></div>
+              <div><dt>Estimated CGT</dt><dd id="cgt-without">—</dd></div>
+              <div><dt>Loan still owing</dt><dd id="loan-end-mirror">Same loan balance</dd></div>
+              <div><dt>Cash back at sale</dt><dd id="proceeds-without">—</dd></div>
+              <div><dt>Total return</dt><dd id="total-without">—</dd></div>
+              <div><dt>Annualised return (IRR)</dt><dd id="irr-without">—</dd></div>
+              <div><dt>Straight-line average</dt><dd id="simple-without">—</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="hint">Difference in total return from using the losses: <strong id="benefit-total">—</strong>. That difference is the negative gearing benefit across the hold, including any change in the CGT bracket. <span id="gain-note"></span></p>
+        <p class="hint">Total return is cumulative after-tax cash flow, plus cash back at sale, minus cash invested. Cash back is the sale price, less selling costs, the loan still owing and CGT. IRR compounds those cash flows. The straight-line average is total return ÷ cash invested ÷ years, and is not a compound rate.</p>
+      </div>
+
+      <div class="year-block">
+        <h3>Year by year</h3>
+        <p class="hint" id="table-caption"></p>
+        <div class="year-scroll">
+          <table class="year-table">
+            <caption class="visually-hidden">Annual rent, expenses, depreciation, negative gearing and cash flow</caption>
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col">Rent collected</th>
+                <th scope="col">Cash expenses</th>
+                <th scope="col">Interest</th>
+                <th scope="col">Principal</th>
+                <th scope="col">Div 43</th>
+                <th scope="col">Div 40</th>
+                <th scope="col">Net rental loss</th>
+                <th scope="col">Tax saving</th>
+                <th scope="col">Tax on profit</th>
+                <th scope="col">Cash flow before tax</th>
+                <th scope="col">After tax with benefit</th>
+                <th scope="col">After tax without</th>
+                <th scope="col">Weekly with benefit</th>
+                <th scope="col">Weekly without</th>
+              </tr>
+            </thead>
+            <tbody id="year-body"></tbody>
+          </table>
+        </div>
+        <p class="hint">A negative weekly figure is out-of-pocket. A positive figure is a surplus. Weekly amounts are the annual cash flow divided by 52.</p>
+      </div>
+    </section>
+
+    <section id="developer" aria-labelledby="developer-title">
+      <p class="eyebrow">02 / Developer</p>
+      <h2 id="developer-title">Unpack the sale price down to the land.</h2>
+      <p class="section-lead">The sale price starts as the investor’s purchase price. GST, the margin and the land residual are solved together so the rows add up. Allowance amounts are round starting points, not quotes.</p>
+
+      <div class="dev-layout">
+        <div class="dev-results">
+          <div class="land-card" id="land-card">
+            <p class="eyebrow" id="land-kicker">Supportable land value</p>
+            <p class="land-figure" id="land-value">—</p>
+            <p id="land-share"></p>
+            <p class="hint" id="land-caption"></p>
+          </div>
+          <div class="panel chart-panel">
+            <p class="eyebrow">Waterfall</p>
+            <div id="waterfall-chart" class="waterfall-chart"></div>
+          </div>
+        </div>
+        <div>
+          <div class="wf-head" aria-hidden="true">
+            <span>Item</span><span>Amount</span><span>Share</span><span>Still in the price</span><span></span>
+          </div>
+          <div class="wf-line">
+            <div>
+              <label class="stack">Sale price
+                <input id="sale-price" type="number" inputmode="decimal" step="1000" min="0" value="700000">
+              </label>
+              <label class="check">
+                <input id="sale-link" type="checkbox" checked>
+                Use the investor purchase price
+              </label>
+            </div>
+            <p class="line-amount" id="sale-amount">$700,000</p>
+            <span class="wf-meta" id="sale-share"></span>
+            <span class="wf-meta" id="sale-remaining"></span>
+            <span></span>
+          </div>
+          <div class="wf-line">
+            <div>
+              <p class="line-title">Selling costs</p>
+              <div class="pair">
+                <label class="stack">Percent of sale price
+                  <input id="dev-sell-pct" type="number" inputmode="decimal" step="0.1" value="2.5">
+                </label>
+                <label class="stack">Plus fixed ($)
+                  <input id="dev-sell-fixed" type="number" inputmode="decimal" step="100" value="0">
+                </label>
+              </div>
+            </div>
+            <p class="line-amount" data-amount="selling"></p>
+            <span class="wf-meta" data-share="selling"></span>
+            <span class="wf-meta" data-remaining="selling"></span>
+            <span></span>
+          </div>
+          <div class="wf-line">
+            <div>
+              <label class="stack"><span id="gst-label">GST</span>
+                <select id="gst-mode">
+                  <option value="margin" selected>Margin scheme</option>
+                  <option value="full">Full GST (1/11)</option>
+                  <option value="none">No GST</option>
+                </select>
+              </label>
+            </div>
+            <p class="line-amount" data-amount="gst"></p>
+            <span class="wf-meta" data-share="gst"></span>
+            <span class="wf-meta" data-remaining="gst"></span>
+            <span></span>
+          </div>
+          <div class="wf-line">
+            <div>
+              <p class="line-title" id="margin-label">Developer margin</p>
+              <div class="pair">
+                <label class="stack">Margin (%)
+                  <input id="margin-rate" type="number" inputmode="decimal" step="0.1" value="15">
+                </label>
+                <label class="stack">Basis
+                  <select id="margin-basis">
+                    <option value="cost" selected>On cost</option>
+                    <option value="revenue">On the sale price</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <p class="line-amount" data-amount="margin"></p>
+            <span class="wf-meta" data-share="margin"></span>
+            <span class="wf-meta" data-remaining="margin"></span>
+            <span></span>
+          </div>
+          <div class="wf-line">
+            <p class="line-title">Build cost</p>
+            <label class="stack">Amount ($)
+              <input id="build-cost" type="number" inputmode="decimal" step="1000" value="400000">
+            </label>
+            <span class="wf-meta" data-share="build"></span>
+            <span class="wf-meta" data-remaining="build"></span>
+            <span></span>
+          </div>
+          <div id="allowance-lines"></div>
+          <div class="wf-line wf-land-line">
+            <p class="line-title" id="land-line-label">Supportable land value</p>
+            <p class="line-amount" id="land-line-amount">—</p>
+            <span class="wf-meta" id="land-line-share">—</span>
+            <span class="wf-meta">Result</span>
+            <span></span>
+          </div>
+          <p class="tool-actions"><button class="button" id="add-allowance" type="button">Add an allowance <span aria-hidden="true">+</span></button></p>
+          <p class="hint">Other deduction starts at $0. It is a spare line, not a named fee. Rename it, change it, or remove it. You can add as many allowance lines as you need.</p>
+          <p class="hint" id="gst-note"></p>
+          <p class="hint" id="margin-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <p class="tool-actions end-reset"><button class="text-button" type="button" data-reset>Reset to the starting example</button></p>
+  </form>
+
+  <section id="workings" class="wrap workings" aria-labelledby="workings-title">
+    <p class="eyebrow">Workings</p>
+    <h2 id="workings-title">What this estimate is doing</h2>
+    <div class="work-grid">
+      <article>
+        <h3>Investor</h3>
+        <ul>
+          <li>Loan is the price minus the deposit. LVR is the loan divided by the price. Changing the price keeps the LVR and recalculates the deposit.</li>
+          <li>Interest only is balance times the annual rate, with no principal. Principal and interest is a standard monthly repayment over the loan term. Interest is not compounded daily.</li>
+          <li>Until you edit it, stamp duty is the NSW 2026–27 general scale, including residential premium duty above $3,870,000. It is base plus the rate times the dollars over the threshold. No first-home concession and no foreign surcharge.</li>
+          <li>Cash invested is the deposit, stamp duty and other purchase costs.</li>
+          <li>Gross yield is weekly rent times 52, divided by the price. Net yield uses rent after vacancy, minus cash operating costs, divided by the price.</li>
+          <li>Rent collected is the weekly rent times (52 minus vacant weeks), compounded by rent growth after year 1. Management is the percent of that rent. The letting fee is weeks times that year’s weekly rent.</li>
+          <li>Maintenance, insurance, rates, water, strata, land tax and other annual costs compound by the expense growth rate after year 1.</li>
+          <li>Division 43 is the construction cost times the rate, in full years, including the sale year, until the cost is used. Division 40 is prime cost (cost divided by life) or diminishing value (200% divided by life, on the amount left).</li>
+          <li>Deductible costs are the cash operating costs, interest, Division 43 and Division 40. Principal is not deductible. A net rental loss is deductible costs minus rent.</li>
+          <li>Brackets mode uses the 2026–27 resident scale plus the Medicare levy. The saving is tax on the other income, minus tax on other income plus the rental result, not below zero. Medicare is 2%, with the single-person reduction at the latest published thresholds ($28,011, shading out by $35,013). Separate 2026–27 low-income thresholds were not published. Family thresholds, the surcharge, HELP, Division 293 and offsets are not included. An unused loss is not carried forward.</li>
+          <li>Direct mode multiplies the rate you type by a loss, a rental profit and the discounted capital gain. Put Medicare inside that rate if you want it. It assumes the loss can be used in full.</li>
+          <li>Cash flow before tax is rent, minus cash expenses, interest and principal. With the benefit, the tax saving is added and tax on a rental profit is subtracted. Without the benefit, a loss does not reduce tax.</li>
+          <li>The sale price compounds from the purchase price. Selling costs are the percent times that price, plus the fixed amount. The CGT cost base is the purchase price, stamp duty and other purchase costs, minus Division 43 and Division 40 claimed. A capital loss is shown and is not used against other gains. The discount percentage reduces a gain before it is taxed.</li>
+          <li>CGT is taken off the sale proceeds in the sale year. It is not in the annual cash-flow columns. In brackets mode it is the extra tax from adding the discounted gain on top of other income and the rental result.</li>
+          <li>Total return is the cumulative after-tax cash flow, plus cash back at sale, minus cash invested. The left-hand return includes the negative gearing benefit. IRR is the annual compound rate on cash invested at the start, each year’s after-tax rental cash flow at year end, and the sale proceeds in the final year.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Developer</h3>
+        <ul>
+          <li>The sale price matches the investor purchase price until you untick the link.</li>
+          <li>Selling costs are the percent of the sale price plus the fixed amount.</li>
+          <li>GST is none, full GST (sale price divided by 11), or the margin scheme (one-eleventh of the sale price minus the land residual). If that residual is negative, margin-scheme GST uses a nil land cost, which is the same as full GST.</li>
+          <li>Margin on cost is the percent times land, build, allowances and selling costs. Margin on the sale price is the percent times the sale price. GST is not part of the cost.</li>
+          <li>Land is the amount that makes the sale price equal GST, selling costs, margin, build, allowances and land. Where land sits on both sides of that sum, the figure is the exact solution, not a guess.</li>
+          <li>Dollars on screen are rounded to the nearest dollar. The land line takes the rounding difference so the rows add up.</li>
+          <li>Other deduction starts at $0. It is not a specific statutory cost. Rename the line if it should be one.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="#top" aria-label="Back to top"><img src="/assets/ce-advisory-colour.svg" alt="CE Advisory" width="194" height="45"></a>
+  <p>Construction Edge Advisory<br><span>Estimate only. Not financial or tax advice.</span></p>
+  <small>© 2026 Construction Edge Advisory</small>
+</footer>
+<noscript><p class="wrap hint">This estimate needs JavaScript, which is turned off in this browser.</p></noscript>
+</body>
+</html>

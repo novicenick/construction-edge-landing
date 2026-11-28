@@ -3,3 +3,12 @@
   X-Content-Type-Options: nosniff
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; img-src 'self' data: https://substackcdn.com https://substack-post-media.s3.amazonaws.com https://substack-post-media.s3.us-east-1.amazonaws.com; font-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src https://theconstructionedge.substack.com; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+/tools/feasibility
+  X-Robots-Tag: noindex, nofollow
+
+/tools/feasibility/
+  X-Robots-Tag: noindex, nofollow
+
+/tools/feasibility/*
+  X-Robots-Tag: noindex, nofollow
